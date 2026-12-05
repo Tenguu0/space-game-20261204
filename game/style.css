@@ -1,0 +1,38 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04060f;
+  color: #dfe8ff;
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+#wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+#game {
+  width: min(1280px, 96vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #160a10;
+  border: 1px solid rgba(255, 179, 71, 0.4);
+  box-shadow: 0 0 60px rgba(255, 110, 40, 0.15);
+  image-rendering: auto;
+}
+#probe { display: none; }
+/* Screenshot mode (?shot=…): the canvas fills the 1280×720 window exactly. */
+body.shot-mode #wrap { padding: 0; gap: 0; min-height: 0; }
+body.shot-mode #game { width: 1280px; height: 720px; border: none; box-shadow: none; }
+body.shot-mode #foot { display: none; }
+#foot {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(223, 232, 255, 0.65);
+  text-align: center;
+}
